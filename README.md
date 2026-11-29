@@ -2,6 +2,8 @@
 
 A collection of hardware builds for LoRa mesh networks — **Meshtastic**, **MeshCore**, and **RNode / Reticulum**.
 
+🌐 **Website:** [thatsfguy.github.io/MeshBuilds](https://thatsfguy.github.io/MeshBuilds/)
+
 This repo holds two things:
 
 | Section | What's in it |
