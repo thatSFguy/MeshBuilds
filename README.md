@@ -4,8 +4,6 @@ A collection of hardware builds for LoRa mesh networks — **Meshtastic**, **Mes
 
 🌐 **Website:** [thatsfguy.github.io/MeshBuilds](https://thatsfguy.github.io/MeshBuilds/)
 
-⚡ **[nRF52 web flasher](https://thatsfguy.github.io/MeshBuilds/flasher/)** — enter DFU mode, fully erase and flash ProMicro / RAK4631 boards from Chrome or Edge.
-
 This repo holds two things:
 
 | Section | What's in it |
@@ -29,7 +27,6 @@ Firmware is **not** stored here. Each build links to the upstream firmware it ru
 
 ## Shared guides
 
-- [nRF52 web flasher](https://thatsfguy.github.io/MeshBuilds/flasher/) — DFU mode, full erase, flash
 - [Flashing / updating the ProMicro bootloader (OTAFIX)](electronics/guides/promicro-bootloader.md)
 - [Adding battery voltage sensing](electronics/guides/battery-voltage-sensing.md)
 - [MeshCore regions — explainer videos](guides/meshcore-regions/)

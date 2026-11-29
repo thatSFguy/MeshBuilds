@@ -20,12 +20,4 @@ The preferred bootloader is **oltaco's OTAFIX** build of the Adafruit nRF52 boot
 4. Copy the `.uf2` file onto the drive. The board reboots when it's done.
 5. Double-tap reset again and check `INFO_UF2.TXT` on the drive to confirm the new bootloader version.
 
-## Full erase and flash
-
-To start clean or flash firmware from the browser, use the [nRF52 web flasher](https://thatsfguy.github.io/MeshBuilds/flasher/) (Chrome or Edge):
-
-1. **Enter DFU mode** — or double-tap reset.
-2. **Erase flash** — optional. Wipes all settings and the node's identity. Only for a fresh start, not for updates.
-3. **Enter DFU mode** again, then **Flash** the firmware's OTA `.zip`.
-
 Then flash your mesh firmware of choice — see the [firmware links](../../README.md#firmware--software).
