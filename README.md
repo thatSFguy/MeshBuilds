@@ -17,6 +17,7 @@ Firmware is **not** stored here. Each build links to the upstream firmware it ru
 |---|---|---|---|---|---|---|
 | [ProMicro + E22-900M30S](electronics/promicro-e22-900m30s/) ⚠️ | nRF52840 ProMicro | EByte E22-900M30S (SX1262, 1 W) | ✅ DIY ProMicro | ✅ Faketec | ✅ ProMicro / Faketec | — |
 | [ProMicro + Wio-SX1262](electronics/promicro-wio-sx1262/) | nRF52840 ProMicro | Seeed Wio-SX1262 | ✅ DIY ProMicro | ✅ Faketec | ✅ ProMicro / Faketec | — |
+| [RAK19007 + RAK4631](electronics/rak19007-rak4631/) | nRF52840 (RAK4631) | SX1262 (RAK4631) | ✅ RAK4631 | ✅ RAK4631 | ✅ RAK4631 | [2×18650 solar case](enclosures/rak19007-2x18650-solar/) |
 
 ✅ works with stock firmware · 🛠 needs a custom build · ❌ not supported · ❔ untested
 
