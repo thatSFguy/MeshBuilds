@@ -16,7 +16,7 @@
 // Coordinates: x = width, y = length with y = 0 at the TOP (antenna) end,
 // z = 0 at the bottom of the tray. All dimensions in mm.
 
-part = "assembly";
+part = "tray";   // "assembly" previews slowly on software OpenGL (e.g. OpenSCAD inside WSL)
 
 use <rak_envelope.scad>   // generated from RAK's official STEP models
 
@@ -104,7 +104,7 @@ bezel_overlap = 1.0;
 bezel_top     = 0.8;
 panel_clear   = 0.6;
 
-$fn = 48;
+$fn = $preview ? 24 : 48;   // fewer facets while previewing (F5); full detail for render (F6) and STL export
 eps = 0.01;
 
 // ---------------- derived layout ----------------
