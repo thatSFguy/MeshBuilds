@@ -23,7 +23,7 @@ Stock firmware, no custom build required.
 |---|---|
 | Meshtastic | DIY ProMicro |
 | MeshCore | Faketec |
-| RNode | untested |
+| RNode | ProMicro / Faketec |
 
 Flash links: see the [main README](../../README.md#firmware--software).
 
@@ -33,4 +33,4 @@ None documented yet — add one under [`enclosures/`](../../enclosures/) and lin
 
 ## Notes
 
-- Make sure the bootloader is current before flashing — see [ProMicro bootloader](../guides/promicro-bootloader.md).
+- Update to the OTA-compatible bootloader before flashing — see [ProMicro bootloader](../guides/promicro-bootloader.md).

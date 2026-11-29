@@ -1,11 +1,23 @@
-# Flashing a new ProMicro nRF52840
+# Flashing / updating the ProMicro nRF52840 bootloader
 
-New ProMicro boards often ship with an old bootloader. Update it before flashing Meshtastic or MeshCore.
+New ProMicro boards often ship with an old bootloader. Update it before flashing Meshtastic, MeshCore, or RNode firmware.
 
-1. Get the bootloader files from: **TODO — add link**
+The preferred bootloader is **oltaco's OTAFIX** build of the Adafruit nRF52 bootloader. It fixes OTA (over-the-air / BLE DFU) updates, so later firmware updates can be done wirelessly.
+
+- Source & releases: [oltaco/Adafruit_nRF52_Bootloader_OTAFIX](https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX/releases)
+
+## Option 1 — MeshCore web flasher (easiest, if your board is listed)
+
+1. Open the [MeshCore flasher](https://flasher.meshcore.io).
+2. Pick your board and choose the bootloader update option if it's offered.
+3. Follow the on-screen steps.
+
+## Option 2 — Manual UF2 update
+
+1. Download the bootloader update `.uf2` for your board (ProMicro / nice!nano) from the [OTAFIX releases](https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX/releases).
 2. Put the ProMicro in bootloader mode by shorting **GND** and **RST** twice in quick succession.
 3. A new USB drive appears on your computer.
-4. Copy the **HEX** file(s) **first**.
-5. Then copy the **UF2** file.
+4. Copy the `.uf2` file onto the drive. The board reboots when it's done.
+5. Double-tap reset again and check `INFO_UF2.TXT` on the drive to confirm the new bootloader version.
 
-> ⚠️ It has to be done in that order.
+Then flash your mesh firmware of choice — see the [firmware links](../../README.md#firmware--software).

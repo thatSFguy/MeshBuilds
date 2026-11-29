@@ -15,14 +15,16 @@ Firmware is **not** stored here. Each build links to the upstream firmware it ru
 
 | Build | MCU | Radio | Meshtastic | MeshCore | RNode | Enclosure |
 |---|---|---|---|---|---|---|
-| [ProMicro + E22-900M30S](electronics/promicro-e22-900m30s/) | nRF52840 ProMicro | EByte E22-900M30S (SX1262, 1 W) | ✅ DIY ProMicro | ✅ Faketec | ❔ untested | — |
-| [ProMicro + Wio-SX1262](electronics/promicro-wio-sx1262/) | nRF52840 ProMicro | Seeed Wio-SX1262 | ✅ DIY ProMicro | ✅ Faketec | ❔ untested | — |
+| [ProMicro + E22-900M30S](electronics/promicro-e22-900m30s/) ⚠️ | nRF52840 ProMicro | EByte E22-900M30S (SX1262, 1 W) | ✅ DIY ProMicro | ✅ Faketec | ✅ ProMicro / Faketec | — |
+| [ProMicro + Wio-SX1262](electronics/promicro-wio-sx1262/) | nRF52840 ProMicro | Seeed Wio-SX1262 | ✅ DIY ProMicro | ✅ Faketec | ✅ ProMicro / Faketec | — |
 
 ✅ works with stock firmware · 🛠 needs a custom build · ❌ not supported · ❔ untested
 
+⚠️ E22 builds: set firmware TX power to **22 dBm max** — the module's PA adds gain after the radio. See the build notes.
+
 ## Shared guides
 
-- [Flashing / updating the ProMicro bootloader](electronics/guides/promicro-bootloader.md)
+- [Flashing / updating the ProMicro bootloader (OTAFIX)](electronics/guides/promicro-bootloader.md)
 - [Adding battery voltage sensing](electronics/guides/battery-voltage-sensing.md)
 
 ## Firmware & Software
@@ -32,7 +34,7 @@ Builds here aim to use **stock firmware** — no custom compile required.
 | Project | Firmware source | Web flasher | Docs |
 |---|---|---|---|
 | Meshtastic | [meshtastic/firmware](https://github.com/meshtastic/firmware) | [flasher.meshtastic.org](https://flasher.meshtastic.org) | [meshtastic.org/docs](https://meshtastic.org/docs/) |
-| MeshCore | [meshcore-dev/MeshCore](https://github.com/meshcore-dev/MeshCore) | [flasher.meshcore.co.uk](https://flasher.meshcore.co.uk) | [MeshCore wiki](https://github.com/meshcore-dev/MeshCore/wiki) |
+| MeshCore | [meshcore-dev/MeshCore](https://github.com/meshcore-dev/MeshCore) | [flasher.meshcore.io](https://flasher.meshcore.io) | [MeshCore wiki](https://github.com/meshcore-dev/MeshCore/wiki) |
 | RNode / Reticulum | [markqvist/RNode_Firmware](https://github.com/markqvist/RNode_Firmware) | [RNode web flasher](https://liamcottle.github.io/rnode-flasher/) | [reticulum.network](https://reticulum.network/) |
 
 Have your own software repo for a build (custom variant, config, tools)? Link it from that build's README under **Firmware**.
