@@ -104,7 +104,8 @@ tongue_t     = 1.2;
 tongue_clear = 0.25;
 
 /* [Screws] */
-// Top:   4x M2.5 x 10 button/pan head, self-tapping into the post tops.
+// Top:   6x M2.5 x 10 button/pan head, self-tapping into the post tops
+//        (4 corners + inside corner of the L + left long wall).
 // Bezel: 4x M2 x 8 flat head (countersunk), self-tapping into the post bottoms.
 // The posts sit close to the end walls (the bezel screws must clear the panel),
 // so self-tapping pilots are used instead of heat-set inserts.
@@ -171,12 +172,20 @@ posts = [
     [wall + 1.5,           L - wall - 0.5],
     [W - wall - 1.5,       L - wall - 0.5] ];
 
+// extra top-only screw posts [x, y, r]: inside corner of the L, and the left
+// long wall in the gap between the cells and the board (the cells fill the rest)
+xposts = [
+    [chw_x0 + 0.4, ch_len + wall - 0.4, 2.6],
+    [wall, (bay_y1 + board_yy)/2, min(2.4, (board_yy - bay_y1)/2 - 0.1)] ];
+module at_xposts(grow = 0) for (p = xposts) translate([p[0], p[1], 0]) children();
+
 function bh(h) = board_flip ? [board_l - h[0], board_w - h[1]] : h;
 
 echo(str("Outer size  W x L = ", W, " x ", L, " mm"));
 echo(str("Bezel ", bz_t, " + tray ", tray_h, " + top ", top_t, " = ", bz_t + tray_h + top_t, " mm thick"));
 echo(str("Antenna channel ", ch_w, " x ", ch_len, " mm; radiating part sticks out ",
          ant_len - ch_len, " mm past the top"));
+echo(str("Extra top posts ", xposts));
 echo(str("Switch recess ", sw_recess, " deep, centred y = ", sw_y,
          "; body reaches x = ", sw_boss_x - sw_body, " (cells end at ", cell_x[1] + cell_d/2, ")"));
 
@@ -226,7 +235,10 @@ module tray() {
             translate([wall - eps, div_y0, 0]) cube([W - 2*wall + 2*eps, div_t, block_h]);
             // corner posts, full height, clipped to the outer shape
             intersection() {
-                at_posts() cylinder(r = post_r, h = tray_h);
+                union() {
+                    at_posts() cylinder(r = post_r, h = tray_h);
+                    for (p = xposts) translate([p[0], p[1], 0]) cylinder(r = p[2], h = tray_h);
+                }
                 linear_extrude(tray_h) tray2d();
             }
             // cradle ribs
@@ -259,6 +271,7 @@ module tray() {
             translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
             translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
         }
+        at_xposts() translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
         // board screw pilots
         for (h = board_holes) translate([board_x + bh(h)[0], board_yy + bh(h)[1], 1])
             cylinder(d = standoff_hole, h = floor_t + standoff_h);
@@ -304,10 +317,12 @@ module top() {
                 offset(delta = -tongue_clear) interior2d();
                 offset(delta = -(tongue_clear + tongue_t)) interior2d();
                 for (p = posts) translate(p) circle(r = post_r + 0.4);
+                for (p = xposts) translate([p[0], p[1]]) circle(r = p[2] + 0.4);
                 offset(delta = 0.4) sw_boss2d();
             }
         }
         at_posts() translate([0, 0, -1]) cylinder(d = top_screw_d, h = top_t + 2);
+        at_xposts() translate([0, 0, -1]) cylinder(d = top_screw_d, h = top_t + 2);
     }
 }
 

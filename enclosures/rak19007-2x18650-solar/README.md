@@ -24,7 +24,7 @@ A compact, three-part case for a **RAK19007 base board + RAK4631 core** with **t
    - the RAK board on 4 standoffs
    - the antenna channel with the SMA bulkhead
    - the rocker switch
-3. **Top (back).** An L-shaped cover that follows the tray outline and leaves the antenna channel open. It's the part to **swap for attachment options** later (strap loops, clips, mounts). Any replacement only needs the same outline, tongue and 4 screw holes.
+3. **Top (back).** An L-shaped cover that follows the tray outline and leaves the antenna channel open. It's held by 6 screws: the 4 corners, the inside corner of the L, and the left long wall. It's the part to **swap for attachment options** later (strap loops, clips, mounts). Any replacement only needs the same outline, tongue and 6 screw holes.
 
 Worn vertically, the antenna end is up.
 
@@ -36,6 +36,7 @@ Worn vertically, the antenna end is up.
 - **Panel leads.** The lead slot sits under the right-hand cell. A 3 mm groove through the floor carries the two wires from the slot to the gap beside the cells. Use thin silicone wire, ≤ 1.5 mm across.
 - **Antenna channel — right side, top.** Open-sided and 16 × 53 mm. The SMA bulkhead goes through its end wall.
 - **Rocker switch — right wall.** It sits between the SMA bulkhead and the divider, in a recess 4.5 mm deep with the rocker 0.4 mm below the surface. The switch body (15 mm behind the panel) ends clear of the cells.
+- **Screw posts.** Four corner posts hold both the bezel screws (from below) and the top screws (from above). Two top-only posts sit at the inside corner of the L and on the left long wall. The left-wall post is at the divider, because the cells fill the wall above it and the board fills it below.
 - **Board — bottom end.** The RAK19007 lies across the case on 4 mm standoffs, held with M2.5 screws. USB-C exits the **left** wall.
 
 ## Print
@@ -55,7 +56,7 @@ PETG, 0.2 mm layers, 4 walls, 25 % infill.
 | Qty | Part | Notes |
 |---|---|---|
 | 4 | M2 × 8 flat-head (countersunk) screw | Bezel → tray, self-tapping into the post bottoms |
-| 4 | M2.5 × 10 button/pan-head screw | Top → tray, self-tapping into the post tops |
+| 6 | M2.5 × 10 button/pan-head screw | Top → tray, self-tapping into the post tops |
 | 4 | M2.5 × 6 screw | RAK19007 → standoffs, self-tapping |
 | 1 | Mini rocker switch | 15 × 10.5 mm bezel, 15 × 8 mm cutout (e.g. the 2-pin "mini rocker" sold in 12-packs) |
 | 2 + 2 | AAA flat (+) and spring (−) terminals | |
@@ -77,7 +78,7 @@ PETG, 0.2 mm layers, 4 walls, 25 % infill.
 6. **SMA bulkhead** through the channel's end wall from inside. Fit the nut and connect the pigtail to the RAK4631 LoRa IPEX. Never power up without an antenna.
 7. **Board** onto the standoffs with 4× M2.5 screws, USB-C to the left-wall opening.
 8. **Solar leads.** Solder wires to the panel through the slot, lay them in the floor groove, and connect them to the SOLAR JST.
-9. **Top** on with 4× M2.5 screws. Screw the antenna on through the open channel.
+9. **Top** on with 6× M2.5 screws. Screw the antenna on through the open channel.
 
 ## Verification
 
