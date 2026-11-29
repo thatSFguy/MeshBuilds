@@ -11,7 +11,7 @@ RAK's modular WisBlock system: the **RAK19007** base board with a **RAK4631** co
 | 1 | LoRa antenna + IPEX → SMA pigtail | Match your region's band, SMA vs RP-SMA |
 | 1 | BLE antenna | Usually included with the RAK4631 |
 | 1+ | 3.7 V Li-ion cell(s) | e.g. 2× 18650 in parallel |
-| 1 | 5 V solar panel (optional) | To the SOLAR connector |
+| 1 | 5 V solar panel (optional) | To the SOLAR connector, e.g. 60 × 110 mm 5 V / 200 mA |
 
 ## Firmware
 
@@ -28,7 +28,7 @@ Flash links: see the [main README](../../README.md#firmware--software).
 ## Power notes
 
 - **Battery connector:** JST PH 2.0. **Check polarity** against the board silkscreen before plugging in — third-party leads are often reversed and will kill the board.
-- **Solar connector:** check your panel's rated voltage against RAK's spec for the RAK19007 solar input. It's meant for small 5 V panels.
+- **Solar connector:** 5 V panel input. A 5 V / 200 mA (1 W) panel connects directly — no extra charge controller needed.
 - **Parallel cells:** only connect cells that are at the same voltage.
 - The RAK4631 radio tops out at 22 dBm with no external PA, so stock TX power settings are fine.
 

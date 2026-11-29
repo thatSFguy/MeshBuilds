@@ -16,4 +16,4 @@ If the design is hosted elsewhere (Printables, Thingiverse, MakerWorld, Onshape)
 
 | Enclosure | Fits | Source |
 |---|---|---|
-| [rak19007-2x18650-solar](rak19007-2x18650-solar/) | [RAK19007 + RAK4631](../electronics/rak19007-rak4631/), 2× 18650, 60×110 solar panel | OpenSCAD |
+| [rak19007-2x18650-solar](rak19007-2x18650-solar/) | [RAK19007 + RAK4631](../electronics/rak19007-rak4631/), 2× 18650, 60×110 solar panel, side antenna channel | OpenSCAD |
