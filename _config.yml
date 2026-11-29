@@ -1,5 +1,3 @@
 title: Mesh Builds
 description: Hardware builds for LoRa mesh networks — Meshtastic, MeshCore, and RNode / Reticulum.
 theme: jekyll-theme-primer
-exclude:
-  - tools/
