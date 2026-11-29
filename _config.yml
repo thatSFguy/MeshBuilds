@@ -3,5 +3,3 @@ description: Hardware builds for LoRa mesh networks — Meshtastic, MeshCore, an
 theme: jekyll-theme-primer
 exclude:
   - tools/
-  - "**/*.stp"
-  - "**/*.step"
