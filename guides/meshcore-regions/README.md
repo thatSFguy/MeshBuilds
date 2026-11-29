@@ -9,11 +9,13 @@ Two short narrated videos on why **repeater owners should add regions now**. The
 | [backbone-regions.mp4](backbone-regions.mp4) | 1:26 | Why the tall backbone repeaters matter most for regions |
 | [why-add-regions-now.mp4](why-add-regions-now.mp4) | 1:35 | What unscoped Chicago traffic does to Michigan's mesh as it grows |
 
-Both are 1280 × 720 H.264 with AAC audio, so they play in a browser or any media player. On GitHub, click the file, then **View raw** to play or download it.
+Both are 1280 × 720 H.264 with AAC audio, so they play in a browser or any media player. They play inline on the [project site](https://thatsfguy.github.io/MeshBuilds/guides/meshcore-regions/). On GitHub itself, click the file, then **View raw** to download it.
 
 To find your region chain, see the MichMesh regions page.
 
 ## Transcript — Backbone regions
+
+<video controls preload="metadata" playsinline width="100%" src="backbone-regions.mp4"></video>
 
 1. One tall repeater can make or break regions for an entire area.
 2. Three of sixty-six Grand Rapids repeaters carry twenty-six percent of all relaying. The top five, forty.
@@ -26,6 +28,8 @@ To find your region chain, see the MichMesh regions page.
 9. Backbone owners: your repeater matters most. Carry your region chain, plus every local region you serve. Find the names on the MichMesh regions page.
 
 ## Transcript — Why add regions now?
+
+<video controls preload="metadata" playsinline width="100%" src="why-add-regions-now.mp4"></video>
 
 1. Why add regions now? Because of what's coming across the lake.
 2. Chicago's two hundred fifty repeaters relay over a hundred fifty thousand packets a day, nearly all unscoped. About one percent already reaches Michigan.
