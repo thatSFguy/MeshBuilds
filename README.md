@@ -27,6 +27,7 @@ Firmware is **not** stored here. Each build links to the upstream firmware it ru
 
 - [Flashing / updating the ProMicro bootloader (OTAFIX)](electronics/guides/promicro-bootloader.md)
 - [Adding battery voltage sensing](electronics/guides/battery-voltage-sensing.md)
+- [MeshCore regions — explainer videos](guides/meshcore-regions/)
 
 ## Firmware & Software
 
