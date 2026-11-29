@@ -1,4 +1,45 @@
 # Mesh Builds
-MeshCore<br>
-Meshtastic<br>
-Hardware<br>
+
+A collection of hardware builds for LoRa mesh networks — **Meshtastic**, **MeshCore**, and **RNode / Reticulum**.
+
+This repo holds two things:
+
+| Section | What's in it |
+|---|---|
+| [**Electronics**](electronics/) | Board + radio combinations, wiring diagrams, parts lists, and build notes |
+| [**Enclosures**](enclosures/) | Cases and mounts — STL/STEP/source files, print settings, and which electronics build they fit |
+
+Firmware is **not** stored here. Each build links to the upstream firmware it runs — see [Firmware & Software](#firmware--software) below.
+
+## Builds at a glance
+
+| Build | MCU | Radio | Meshtastic | MeshCore | RNode | Enclosure |
+|---|---|---|---|---|---|---|
+| [ProMicro + E22-900M30S](electronics/promicro-e22-900m30s/) | nRF52840 ProMicro | EByte E22-900M30S (SX1262, 1 W) | ✅ DIY ProMicro | ✅ Faketec | ❔ untested | — |
+| [ProMicro + Wio-SX1262](electronics/promicro-wio-sx1262/) | nRF52840 ProMicro | Seeed Wio-SX1262 | ✅ DIY ProMicro | ✅ Faketec | ❔ untested | — |
+
+✅ works with stock firmware · 🛠 needs a custom build · ❌ not supported · ❔ untested
+
+## Shared guides
+
+- [Flashing / updating the ProMicro bootloader](electronics/guides/promicro-bootloader.md)
+- [Adding battery voltage sensing](electronics/guides/battery-voltage-sensing.md)
+
+## Firmware & Software
+
+Builds here aim to use **stock firmware** — no custom compile required.
+
+| Project | Firmware source | Web flasher | Docs |
+|---|---|---|---|
+| Meshtastic | [meshtastic/firmware](https://github.com/meshtastic/firmware) | [flasher.meshtastic.org](https://flasher.meshtastic.org) | [meshtastic.org/docs](https://meshtastic.org/docs/) |
+| MeshCore | [meshcore-dev/MeshCore](https://github.com/meshcore-dev/MeshCore) | [flasher.meshcore.co.uk](https://flasher.meshcore.co.uk) | [MeshCore wiki](https://github.com/meshcore-dev/MeshCore/wiki) |
+| RNode / Reticulum | [markqvist/RNode_Firmware](https://github.com/markqvist/RNode_Firmware) | [RNode web flasher](https://liamcottle.github.io/rnode-flasher/) | [reticulum.network](https://reticulum.network/) |
+
+Have your own software repo for a build (custom variant, config, tools)? Link it from that build's README under **Firmware**.
+
+## Contributing a build
+
+1. Copy [`templates/electronics-build.md`](templates/electronics-build.md) or [`templates/enclosure.md`](templates/enclosure.md).
+2. Create a folder named `<mcu>-<radio>` (electronics) or `<name>` (enclosures), lowercase with dashes.
+3. Put images in an `images/` subfolder and reference them with relative paths.
+4. Add a row to the table above.
