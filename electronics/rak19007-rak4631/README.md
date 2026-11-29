@@ -41,4 +41,4 @@ Official STEP models, drawings and the key measurements are in **[mechanical.md]
 
 ## Enclosure
 
-- [RAK WisBlock 2×18650 solar case](../../enclosures/rak19007-2x18650-solar/) — OpenSCAD, backpack strap / MOLLE mount
+- [RAK WisBlock 2×18650 solar case](../../enclosures/rak19007-2x18650-solar/) — OpenSCAD, 3 printed parts, solar front, recessed rocker switch, swappable back

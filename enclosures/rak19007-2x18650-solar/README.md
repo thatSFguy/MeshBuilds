@@ -1,142 +1,125 @@
 # RAK WisBlock 2×18650 Solar Case
 
-A compact, solar-topped case for a **RAK19007 base board + RAK4631 core** with **two 18650 cells**. The antenna's non-radiating base sits in a **side channel**, and a back plate mounts it to **backpack shoulder straps or MOLLE**.
+A compact, three-part case for a **RAK19007 base board + RAK4631 core** with **two 18650 cells**, a **60 × 110 mm solar panel** on the front, a **recessed rocker switch**, and a side channel that holds the antenna's non-radiating base.
 
 ![Assembly](images/assembly.png)
 
 | | |
 |---|---|
-| Outer size | **65.6 × 120.8 mm** footprint, **~32 mm** thick incl. panel and mount plate |
-| Electronics | RAK19007 + RAK4631 — see [electronics/rak19007-rak4631](../../electronics/rak19007-rak4631/) |
-| Power | 2× 18650 in parallel on AAA battery terminals, 60 × 110 mm 5 V / 200 mA solar panel on the lid |
-| Antenna | 165 mm SMA whip. The 51 mm base sits in a side channel, so ~112 mm of radiating element clears the top of the case. |
-| Mounting | Strap channels on the back: across (shoulder strap) and lengthwise (MOLLE) |
-| Source | [`source/enclosure.scad`](source/enclosure.scad) — fully parametric OpenSCAD |
+| Outer size | **65.6 × 120.8 × 26.6 mm** |
+| Printed parts | 3: bezel, tray, top (PETG) |
+| Electronics | RAK19007 + RAK4631 — see [electronics/rak19007-rak4631](../../electronics/rak19007-rak4631/) and its [mechanical reference](../../electronics/rak19007-rak4631/mechanical.md) |
+| Power | 2× 18650 in parallel on AAA battery terminals; 60 × 110 × 2.3 mm 5 V / 200 mA solar panel |
+| Switch | Mini rocker, 15 × 10.5 mm bezel. Recessed in the right wall so it can't be bumped. |
+| Antenna | 165 mm SMA whip. The 51 mm base sits in the side channel, so ~112 mm clears the top of the case. |
+| Source | [`source/enclosure.scad`](source/enclosure.scad) — parametric OpenSCAD |
+
+## How it goes together
+
+![Side view](images/side.png)
+
+1. **Bezel (front).** A frame that holds the solar panel. Its 0.8 mm lip overlaps the panel edge by 1 mm, so the bezel's outer face is the front of the case.
+2. **Tray.** Its floor sits on the back of the panel. A **6 × 13 mm slot** at the panel centre lets you solder the panel leads from inside. The tray holds everything:
+   - the cells and their AAA terminals
+   - the RAK board on 4 standoffs
+   - the antenna channel with the SMA bulkhead
+   - the rocker switch
+3. **Top (back).** An L-shaped cover that follows the tray outline and leaves the antenna channel open. It's the part to **swap for attachment options** later (strap loops, clips, mounts). Any replacement only needs the same outline, tongue and 4 screw holes.
+
+Worn vertically, the antenna end is up.
 
 ## Layout
 
 ![Tray](images/tray.png)
 
-Worn vertically, the antenna end is up.
+- **Cells — left side.** Two 18650s sit in cradle ribs. The terminal slots copy the [18650 battery holder](../18650-battery-holder/): 68 mm between contacts, 1.2 × 11 mm slots.
+- **Panel leads.** The lead slot sits under the right-hand cell. A 3 mm groove through the floor carries the two wires from the slot to the gap beside the cells. Use thin silicone wire, ≤ 1.5 mm across.
+- **Antenna channel — right side, top.** Open-sided and 16 × 53 mm. The SMA bulkhead goes through its end wall.
+- **Rocker switch — right wall.** It sits between the SMA bulkhead and the divider, in a recess 4.5 mm deep with the rocker 0.4 mm below the surface. The switch body (15 mm behind the panel) ends clear of the cells.
+- **Board — bottom end.** The RAK19007 lies across the case on 4 mm standoffs, held with M2.5 screws. USB-C exits the **left** wall.
 
-- **Cells — left side.** Two 18650s sit side by side in cradle ribs. The AAA terminal slots copy the *18650 battery holder v002* design:
-  - 68 mm between the contact faces
-  - 1.2 × 11 mm plate slots
-  - 1 mm lips with a 6 mm contact window
-  - a tab notch under each slot
-- **Antenna channel — right side, top.** An open-sided channel, 16 × 53 mm, holds the antenna base. The SMA bulkhead goes through the channel's end wall, with its nut and pigtail inside the case beside the cells. The lid and back plate cover the channel, and the side stays open so you can grip the base to screw it on.
-- **Board — bottom end.** The RAK19007 lies across the case on 4 mm standoffs and is held with **4× M2.5 screws**. The hole pattern is checked against RAK's official STEP model. USB-C exits the **left** wall.
-- **Lid.** Flat top for the solar panel (VHB tape) with a **25 × 25 mm opening** under the panel centre for its leads. An inner tongue follows the L-shaped interior.
-- **Mount plate.** The channels face the case, so the strap runs between the plate and the case. **5× M3 screws** from the back go through the plate and tray into heat-set inserts in the lid.
-
-## Parts to print
+## Print
 
 ![Print layout](images/print-layout.png)
 
-| File | Material | Orientation | Notes |
-|---|---|---|---|
-| `stl/tray.stl` | PETG / ASA | as exported | no supports |
-| `stl/lid.stl` | PETG / ASA | top face down | no supports |
-| `stl/plate.stl` | PETG / ASA | as exported | no supports |
-| `stl/bezel.stl` | PETG / ASA | lip down | optional — captures the panel edges |
-| `stl/gasket.stl` | TPU | flat | optional — between tray and lid |
-| `stl/usb_plug.stl` | TPU | flat | optional — USB-C dust plug |
+| File | Orientation | Supports |
+|---|---|---|
+| `stl/bezel.stl` | front lip down | none |
+| `stl/tray.stl` | floor down | none |
+| `stl/top.stl` | outer face down | none |
 
-**Don't use PLA.** A dark case on a backpack in the sun will soften and warp it.
-
-Suggested: 0.2 mm layers, 4 walls, 25 % infill.
+PETG, 0.2 mm layers, 4 walls, 25 % infill.
 
 ## Hardware
 
 | Qty | Part | Notes |
 |---|---|---|
-| 5 | M3 × 22 screw (button / socket head) | M3 × 20 if you skip the mount plate |
-| 5 | M3 heat-set insert | 4.0 mm hole, ≤ 5 mm long; pressed into the lid bosses |
-| 4 | M2.5 × 6 self-tapping screw | Board to standoffs (2.2 mm pilot). For M2.5 heat-set inserts set `standoff_hole = 3.6`. |
-| 2 | AAA flat (+) terminal | |
-| 2 | AAA spring (−) terminal | |
+| 4 | M2 × 8 flat-head (countersunk) screw | Bezel → tray, self-tapping into the post bottoms |
+| 4 | M2.5 × 10 button/pan-head screw | Top → tray, self-tapping into the post tops |
+| 4 | M2.5 × 6 screw | RAK19007 → standoffs, self-tapping |
+| 1 | Mini rocker switch | 15 × 10.5 mm bezel, 15 × 8 mm cutout (e.g. the 2-pin "mini rocker" sold in 12-packs) |
+| 2 + 2 | AAA flat (+) and spring (−) terminals | |
 | 1 | IPEX/u.FL → SMA bulkhead pigtail | Match the antenna: **SMA vs RP-SMA** |
-| 1 | JST PH 2.0 2-pin lead | Battery → RAK19007 BAT |
-| 1 | JST ZH 1.5 2-pin lead | Solar → RAK19007 SOLAR (check your board) |
-| — | VHB tape, silicone sealant | Panel mount |
-| 1–2 | 1" (25 mm) strap | Velcro strap, webbing, or a MOLLE strap |
+| 1 | JST PH 2.0 2-pin lead | Battery → RAK19007 BAT, through the switch |
+| 1 | JST ZH 1.5 2-pin lead | Solar → RAK19007 SOLAR |
+| — | Thin double-sided tape or sealant | Panel to floor, sealing round the lead slot |
 
 ## Assembly
 
-1. **Heat-set inserts** into the 5 lid bosses.
-2. **Terminals.** Slide them into the slots from the top. Put the **flat (+)** terminals at one end and the **spring (−)** terminals at the other, so both cells face the same way.
-3. **Wire the cells in parallel (1S2P).** Join + to + and − to −, then run one pair to the JST PH lead. There's room for wires in the gap between the cells and the antenna channel, and over the divider.
-   - Only fit cells that are **at the same voltage** (within ~0.1 V).
-   - **Check the JST polarity** against the RAK19007 silkscreen. Third-party leads are often reversed.
-4. **SMA bulkhead** through the channel's end wall from inside. Fit the nut, then connect the IPEX end to the RAK4631 LoRa connector. Never power up without an antenna.
-5. **Board** onto the standoffs with 4× M2.5 screws, USB-C facing the left-wall cutout. To put USB-C on the right wall instead, set `board_flip = true`.
-6. **Solar panel.** Run its leads through the 25 × 25 opening to the SOLAR connector, then stick the panel down with VHB tape all the way round so it seals the opening.
-7. **Close up.** Add the gasket (optional) and fit the lid. Put the mount plate on the back (channels facing the case) and drive the 5× M3 screws from the back into the lid inserts.
-8. **Antenna.** Screw it onto the bulkhead through the open side of the channel.
+1. **Panel into the bezel.** Run tape or a bead of sealant on the panel's back around the lead pads.
+2. **Tray onto the bezel.** Line up the lead slot with the panel's pads and fit the 4× M2 countersunk screws from the front.
+3. **Terminals.** Slide them into the slots from the top. Put the **flat (+)** terminals at one end and the **spring (−)** terminals at the other.
+4. **Wire the cells in parallel (1S2P).** Join + to + and − to −.
+   - Run + through the switch to the JST PH lead.
+   - Only fit cells at the same voltage (within ~0.1 V).
+   - **Check the JST polarity** against the RAK19007 silkscreen.
+5. **Switch.** Press it into the recess from outside until the clips snap.
+6. **SMA bulkhead** through the channel's end wall from inside. Fit the nut and connect the pigtail to the RAK4631 LoRa IPEX. Never power up without an antenna.
+7. **Board** onto the standoffs with 4× M2.5 screws, USB-C to the left-wall opening.
+8. **Solar leads.** Solder wires to the panel through the slot, lay them in the floor groove, and connect them to the SOLAR JST.
+9. **Top** on with 4× M2.5 screws. Screw the antenna on through the open channel.
 
-## Mounting
+## Verification
 
-The plate's channels fit a 1" (25 mm) strap up to ~3.5 mm thick.
+The design is checked in OpenSCAD against RAK's official 3D models and against outline models of the other parts. `part = "check_parts"` intersects the bezel, tray and top with all of these. **The result is empty:**
 
-- **Shoulder strap** — run one or two velcro straps through the **cross channels** and around the shoulder strap.
-- **MOLLE / PALS** — weave a 1" MOLLE strap through the webbing rows on the pack and the **lengthwise channel**. Add a second strap through a cross channel if it wobbles.
+- the RAK19007 + RAK4631 (built from RAK's STEP files)
+- 2× 18650
+- the solar panel
+- the antenna base
+- the SMA nut and body
+- the rocker switch: bezel, rocker, and 15 mm of body behind the panel
+
+The tray and top also don't overlap, and nothing sticks out past the outer outline.
+
+![Board fit](images/board-fit.png)
+
+**Not verified until printed:**
+- AAA terminal fit
+- SMA thread length against the 2.4 mm wall
+- rocker clip grip on the 1.5 mm panel (adjust `sw_panel_t`)
+- cutout fit (`sw_cut_l`, `sw_cut_w`)
+- self-tapping screw hold in PETG
 
 ## Customising
 
-Open `source/enclosure.scad` in OpenSCAD; the parameters at the top are grouped.
-
-**Check these before printing:**
+Key parameters at the top of `source/enclosure.scad`:
 
 | Parameter | Default | Why |
 |---|---|---|
-| `bay_len` | 68 | From your holder design. Increase it for long protected cells. |
-| `board_holes` | (4,4) (4,26) (56,4) (58,28) | From RAK's Ver.B STEP model. An older drawing shows (52, 6.9), so measure older boards. |
-| `board_flip` | false | false = USB-C on the left wall, true = right wall |
-| `ant_base_d`, `ant_base_len` | 14, 51 | Your antenna |
-| `panel_w`, `panel_l`, `panel_hole` | 60, 110, 25 | Your solar panel and its lead opening |
-| `sma_hole_d`, `sma_flat` | 6.6, 0 | Set `sma_flat` (e.g. 5.8) if your bulkhead has a D-flat |
+| `panel_w`, `panel_l`, `panel_t`, `lead_slot` | 60, 110, 2.3, [6, 13] | Your solar panel |
+| `sw_cut_l`, `sw_cut_w`, `sw_body`, `sw_panel_t` | 14.8, 8.8, 15, 1.5 | Your rocker switch |
+| `bay_len` | 68 | Increase for long protected cells |
+| `board_flip` | false | USB-C on the left (false) or right (true) wall |
+| `sma_inside` | 10 | Room behind the bulkhead; the switch moves with it |
 
 Export STLs:
 
 ```bash
 cd enclosures/rak19007-2x18650-solar
-for p in tray lid plate bezel gasket usb_plug; do openscad -o stl/$p.stl -D "part=\"$p\"" source/enclosure.scad; done
+for p in bezel tray top; do openscad -o stl/$p.stl -D "part=\"$p\"" source/enclosure.scad; done
 ```
-
-## Verification
-
-The design was checked in OpenSCAD against RAK's official 3D models; see [the RAK mechanical reference](../../electronics/rak19007-rak4631/mechanical.md).
-
-![Board fit](images/board-fit.png)
-
-**Checked for collisions — all clear.** The only contacts are the standoff tops touching the underside of the board, which is intended.
-
-| Check | Result |
-|---|---|
-| RAK19007 + RAK4631 outline vs tray | Clear |
-| RAK19007 + RAK4631 outline vs lid (bosses, tongue) | Clear |
-| 2× 18650 (Ø18.6 × 65.2) vs tray, lid and plate | Clear, 0.45 mm cradle clearance |
-| Antenna base (Ø14 × 51) in the channel | Clear |
-| SMA bulkhead nut + body inside the case | Clear |
-| Tray vs lid, tray vs plate | Clear |
-
-**Checked by measurement:**
-- The USB-C cutout lines up with the connector from the STEP model: y = 18.3 on the board, centre 2.3 mm above the board bottom.
-- The underside parts (2.7 mm deep) clear the 4 mm standoffs.
-- The board-plus-core stack is ≈ 7 mm tall, leaving ≈ 8.6 mm above the battery connector for the plug and its wire.
-
-To re-run the checks, use `part="check_tray"` and `part="check_lid"`. Each renders the overlap between that part and the RAK board and core, so an empty result is a pass.
-
-**Not verified until printed:**
-- AAA terminal fit
-- SMA bulkhead thread length versus the 2.4 mm wall
-- Your solar panel's lead position against the 25 × 25 mm opening
-- Strap fit
-
-## Planned
-
-- **On/off switch.** Dimensions to come. The space between the antenna channel's end wall and the divider (right side, beside the cells) or the bottom end wall are the likely places.
 
 ## Status
 
-🟡 **Checked against the RAK STEP model, not yet printed.** Print the tray first and test-fit before printing the rest.
+🟡 **Checked in CAD, not yet printed.** Print the tray first and test-fit the cells, terminals, switch, SMA and board before printing the bezel and top.

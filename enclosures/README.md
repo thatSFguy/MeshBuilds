@@ -17,4 +17,4 @@ If the design is hosted elsewhere (Printables, Thingiverse, MakerWorld, Onshape)
 | Enclosure | Fits | Source |
 |---|---|---|
 | [18650-battery-holder](18650-battery-holder/) | Any build: one 18650 on AAA terminals | STEP / STL |
-| [rak19007-2x18650-solar](rak19007-2x18650-solar/) | [RAK19007 + RAK4631](../electronics/rak19007-rak4631/), 2× 18650, 60×110 solar panel, side antenna channel | OpenSCAD |
+| [rak19007-2x18650-solar](rak19007-2x18650-solar/) | [RAK19007 + RAK4631](../electronics/rak19007-rak4631/), 2× 18650, 60×110 solar panel, rocker switch, side antenna channel; 3 parts, 65.6×120.8×26.6 mm | OpenSCAD |
