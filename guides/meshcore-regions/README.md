@@ -4,12 +4,12 @@ Two short narrated videos on why **repeater owners should add regions now**. The
 
 > Original videos used **with permission of the creator**. The narration was added for this repo.
 
-| Video | Length | About |
-|---|---|---|
-| [backbone-regions.mp4](backbone-regions.mp4) | 1:26 | Why the tall backbone repeaters matter most for regions |
-| [why-add-regions-now.mp4](why-add-regions-now.mp4) | 1:35 | What unscoped Chicago traffic does to Michigan's mesh as it grows |
+| Video | Length | About | Share link |
+|---|---|---|---|
+| [backbone-regions.mp4](backbone-regions.mp4) | 1:26 | Why the tall backbone repeaters matter most for regions | [Watch](https://thatsfguy.github.io/MeshBuilds/watch/backbone-regions/) |
+| [why-add-regions-now.mp4](why-add-regions-now.mp4) | 1:35 | What unscoped Chicago traffic does to Michigan's mesh as it grows | [Watch](https://thatsfguy.github.io/MeshBuilds/watch/why-add-regions-now/) |
 
-Both are 1280 × 720 H.264 with AAC audio, so they play in a browser or any media player. They play inline on the [project site](https://thatsfguy.github.io/MeshBuilds/guides/meshcore-regions/). On GitHub itself, click the file, then **View raw** to download it.
+Both are 1280 × 720 H.264 with AAC audio, so they play in a browser or any media player. They play inline on the [project site](https://thatsfguy.github.io/MeshBuilds/guides/meshcore-regions/). Each **Watch** link opens a page with just the video player — use it to share a single video. On GitHub itself, click the file, then **View raw** to download it.
 
 To find your region chain, see the MichMesh regions page.
 

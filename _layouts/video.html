@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign src = page.video | absolute_url -%}
+{%- assign poster = page.poster | absolute_url -%}
+<title>{{ page.title }} · {{ site.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% include head-custom.html %}
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ poster }}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:video" content="{{ src }}">
+<meta property="og:video:secure_url" content="{{ src }}">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
+<meta name="twitter:card" content="player">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ poster }}">
+<meta name="twitter:player" content="{{ page.url | absolute_url }}">
+<meta name="twitter:player:width" content="1280">
+<meta name="twitter:player:height" content="720">
+<meta name="twitter:player:stream" content="{{ src }}">
+<meta name="twitter:player:stream:content_type" content="video/mp4">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0d0f12; color: #c9d1d9;
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  video { display: block; width: 100%; max-width: calc((100vh - 52px) * 16 / 9); max-height: calc(100vh - 52px);
+    aspect-ratio: 16 / 9; background: #000; }
+  footer { height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    box-sizing: border-box; overflow: hidden; }
+  footer .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a { color: #8ab4f8; text-decoration: none; } a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; background: #21262d; border: 1px solid #30363d;
+    border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  button:hover { background: #30363d; }
+</style>
+</head>
+<body>
+<main>
+  <video controls playsinline preload="metadata" poster="{{ poster }}" src="{{ src }}"></video>
+</main>
+<footer>
+  <span class="t"><strong>{{ page.title }}</strong></span>
+  <button type="button" id="copy">Copy link</button>
+  <a href="{{ page.guide | relative_url }}">Transcript</a>
+</footer>
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this, url = {{ page.url | absolute_url | jsonify }};
+    function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500); }
+    if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+    } else { prompt('Copy this link:', url); }
+  });
+</script>
+</body>
+</html>
