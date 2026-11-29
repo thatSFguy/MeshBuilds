@@ -25,7 +25,7 @@ Worn vertically, the antenna end is up.
   - 1 mm lips with a 6 mm contact window
   - a tab notch under each slot
 - **Antenna channel — right side, top.** An open-sided channel, 16 × 53 mm, holds the antenna base. The SMA bulkhead goes through the channel's end wall, with its nut and pigtail inside the case beside the cells. The lid and back plate cover the channel, and the side stays open so you can grip the base to screw it on.
-- **Board — bottom end.** The RAK19007 lies across the case and is held with **4× M2 screws** into standoffs on the RAK19007 hole pattern. USB-C exits the side wall.
+- **Board — bottom end.** The RAK19007 lies across the case on 4 mm standoffs and is held with **4× M2.5 screws**. The hole pattern is checked against RAK's official STEP model. USB-C exits the **left** wall.
 - **Lid.** Flat top for the solar panel (VHB tape) with a **25 × 25 mm opening** under the panel centre for its leads. An inner tongue follows the L-shaped interior.
 - **Mount plate.** The channels face the case, so the strap runs between the plate and the case. **5× M3 screws** from the back go through the plate and tray into heat-set inserts in the lid.
 
@@ -50,9 +50,9 @@ Suggested: 0.2 mm layers, 4 walls, 25 % infill.
 
 | Qty | Part | Notes |
 |---|---|---|
-| 5 | M3 × 20 screw (button / socket head) | M3 × 16 if you skip the mount plate |
+| 5 | M3 × 22 screw (button / socket head) | M3 × 20 if you skip the mount plate |
 | 5 | M3 heat-set insert | 4.0 mm hole, ≤ 5 mm long; pressed into the lid bosses |
-| 4 | M2 × 5–6 self-tapping screw | Board to standoffs (1.7 mm pilot). For M2 inserts set `standoff_hole = 3.2`. |
+| 4 | M2.5 × 6 self-tapping screw | Board to standoffs (2.2 mm pilot). For M2.5 heat-set inserts set `standoff_hole = 3.6`. |
 | 2 | AAA flat (+) terminal | |
 | 2 | AAA spring (−) terminal | |
 | 1 | IPEX/u.FL → SMA bulkhead pigtail | Match the antenna: **SMA vs RP-SMA** |
@@ -69,7 +69,7 @@ Suggested: 0.2 mm layers, 4 walls, 25 % infill.
    - Only fit cells that are **at the same voltage** (within ~0.1 V).
    - **Check the JST polarity** against the RAK19007 silkscreen. Third-party leads are often reversed.
 4. **SMA bulkhead** through the channel's end wall from inside. Fit the nut, then connect the IPEX end to the RAK4631 LoRa connector. Never power up without an antenna.
-5. **Board** onto the standoffs with 4× M2 screws, USB-C toward the side cutout. If it lands on the wrong wall, set `board_flip = true` or `usb_wall = "left"`.
+5. **Board** onto the standoffs with 4× M2.5 screws, USB-C facing the left-wall cutout. To put USB-C on the right wall instead, set `board_flip = true`.
 6. **Solar panel.** Run its leads through the 25 × 25 opening to the SOLAR connector, then stick the panel down with VHB tape all the way round so it seals the opening.
 7. **Close up.** Add the gasket (optional) and fit the lid. Put the mount plate on the back (channels facing the case) and drive the 5× M3 screws from the back into the lid inserts.
 8. **Antenna.** Screw it onto the bulkhead through the open side of the channel.
@@ -90,8 +90,8 @@ Open `source/enclosure.scad` in OpenSCAD; the parameters at the top are grouped.
 | Parameter | Default | Why |
 |---|---|---|
 | `bay_len` | 68 | From your holder design. Increase it for long protected cells. |
-| `board_holes` | RAK19007 pattern | Taken from two published RAK19007 models; check against your board |
-| `usb_wall`, `usb_offset`, `board_flip` | `"right"`, 0, false | Where the USB-C connector lands |
+| `board_holes` | (4,4) (4,26) (56,4) (58,28) | From RAK's Ver.B STEP model. An older drawing shows (52, 6.9), so measure older boards. |
+| `board_flip` | false | false = USB-C on the left wall, true = right wall |
 | `ant_base_d`, `ant_base_len` | 14, 51 | Your antenna |
 | `panel_w`, `panel_l`, `panel_hole` | 60, 110, 25 | Your solar panel and its lead opening |
 | `sma_hole_d`, `sma_flat` | 6.6, 0 | Set `sma_flat` (e.g. 5.8) if your bulkhead has a D-flat |
@@ -103,6 +103,40 @@ cd enclosures/rak19007-2x18650-solar
 for p in tray lid plate bezel gasket usb_plug; do openscad -o stl/$p.stl -D "part=\"$p\"" source/enclosure.scad; done
 ```
 
+## Verification
+
+The design was checked in OpenSCAD against RAK's official 3D models; see [the RAK mechanical reference](../../electronics/rak19007-rak4631/mechanical.md).
+
+![Board fit](images/board-fit.png)
+
+**Checked for collisions — all clear.** The only contacts are the standoff tops touching the underside of the board, which is intended.
+
+| Check | Result |
+|---|---|
+| RAK19007 + RAK4631 outline vs tray | Clear |
+| RAK19007 + RAK4631 outline vs lid (bosses, tongue) | Clear |
+| 2× 18650 (Ø18.6 × 65.2) vs tray, lid and plate | Clear, 0.45 mm cradle clearance |
+| Antenna base (Ø14 × 51) in the channel | Clear |
+| SMA bulkhead nut + body inside the case | Clear |
+| Tray vs lid, tray vs plate | Clear |
+
+**Checked by measurement:**
+- The USB-C cutout lines up with the connector from the STEP model: y = 18.3 on the board, centre 2.3 mm above the board bottom.
+- The underside parts (2.7 mm deep) clear the 4 mm standoffs.
+- The board-plus-core stack is ≈ 7 mm tall, leaving ≈ 8.6 mm above the battery connector for the plug and its wire.
+
+To re-run the checks, use `part="check_tray"` and `part="check_lid"`. Each renders the overlap between that part and the RAK board and core, so an empty result is a pass.
+
+**Not verified until printed:**
+- AAA terminal fit
+- SMA bulkhead thread length versus the 2.4 mm wall
+- Your solar panel's lead position against the 25 × 25 mm opening
+- Strap fit
+
+## Planned
+
+- **On/off switch.** Dimensions to come. The space between the antenna channel's end wall and the divider (right side, beside the cells) or the bottom end wall are the likely places.
+
 ## Status
 
-🟡 **Untested print.** Print the tray first and test-fit the cells, terminals, board holes and the SMA bulkhead before printing the rest.
+🟡 **Checked against the RAK STEP model, not yet printed.** Print the tray first and test-fit before printing the rest.

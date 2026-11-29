@@ -10,11 +10,15 @@
 //   "bezel"     - optional frame that captures the panel edges       (PETG/ASA)
 //   "gasket"    - optional rim gasket                                (TPU)
 //   "usb_plug"  - optional USB-C dust plug                           (TPU)
+//   "check_tray" / "check_lid" - interference between that part and the RAK
+//                 board + core envelope; should render EMPTY
 //
 // Coordinates: x = width, y = length with y = 0 at the TOP (antenna) end,
 // z = 0 at the bottom of the tray. All dimensions in mm.
 
 part = "assembly";
+
+use <rak_envelope.scad>   // generated from RAK's official STEP models
 
 /* [Shell] */
 wall      = 2.4;
@@ -43,24 +47,27 @@ sma_hole_d   = 6.6;    // 1/4"-36 bulkhead thread
 sma_flat     = 0;      // >0: D-flat width across, e.g. 5.8
 
 /* [Board: RAK19007 + RAK4631] */
+// Verified against RAK's official 3D_RAK19007.stp (Ver.B) - see
+// electronics/rak19007-rak4631/mechanical.md. Board coords: [along 60, along 30]
+// from the corner nearest the solar connector, viewed from the top.
 board_l      = 60.0;   // runs across the case
 board_w      = 30.0;
-board_t      = 1.6;
+board_t      = 1.0;    // RAK19007 PCB is 1.0 mm
 board_clear  = 0.8;
 board_end_gap= 5.5;    // room for the bottom corner screw posts
-board_flip   = false;  // rotate the board 180 deg (swaps which wall the USB faces)
-// RAK19007 mounting holes, from the board corner [along 60, along 30]
-board_holes  = [[3.81, 4.08], [3.81, 26.08], [55.81, 4.08], [57.81, 28.08]];
-standoff_h   = 4.0;
+board_flip   = false;  // false: USB-C faces the LEFT wall; true: rotated 180, USB-C faces RIGHT
+board_holes  = [[4, 4], [4, 26], [56, 4], [58, 28]];   // Ø2.7 holes, Ø5 pads -> M2.5
+standoff_h   = 4.0;    // underside parts reach 2.7 mm below the board
 standoff_d   = 5.0;
-standoff_hole= 1.7;    // M2 self-tapping pilot (use 3.2 for M2 heat-set inserts)
+standoff_hole= 2.2;    // M2.5 self-tapping pilot (use 3.6 for M2.5 heat-set inserts)
+show_rak     = true;   // show the RAK envelope (from the STEP files) in the assembly view
 
 /* [USB-C cutout] */
-usb_wall     = "right"; // "right", "left" or "none"
-usb_offset   = 0;       // shift along the wall from the board centre
-usb_w        = 13.0;
-usb_h        = 7.5;
-usb_z_above_board = 1.6;
+usb_enable   = true;
+usb_y_on_board = 18.32; // connector centre along the 30 mm edge (from the STEP)
+usb_z_on_board = 2.30;  // connector centre above the board bottom (mid-mount)
+usb_w        = 13.5;    // opening for the plug overmold
+usb_h        = 8.0;
 
 /* [Lid + solar panel] */
 lid_t        = 2.0;
@@ -152,7 +159,7 @@ echo(str("Tray ", tray_h, " + lid ", lid_t, " + plate ", plate_base + channel_de
 echo(str("Antenna channel ", ch_w, " x ", ch_len, " mm; radiating part sticks out ",
          ant_len - ant_base_len - (ch_len - ant_base_len), " mm past the top"));
 echo(str("Case screw: plate ", plate_base + channel_depth - head_depth, " + tray ", post_h,
-         " + gap 0.3 + 3..5 into insert -> M3x20 (M3x16 without the plate)"));
+         " + gap 0.3 + ~4 into insert -> M3x22 (M3x20 without the plate)"));
 
 // ---------------- helpers ----------------
 module rrect(w, l, r) translate([r, r]) offset(r = r) square([w - 2*r, l - 2*r]);
@@ -199,7 +206,7 @@ module tray() {
                 translate([cell_x0, bay_y0 + f*bay_len - 1, 0])
                 difference() {
                     cube([bay_right - cell_x0, 2, cell_z - 2]);
-                    for (cx = cell_x) translate([cx - cell_x0, -1, cell_z + 0.5])
+                    for (cx = cell_x) translate([cx - cell_x0, -1, cell_z])
                         rotate([-90, 0, 0]) cylinder(d = cradle_d, h = 4);
                 }
             // board standoffs
@@ -212,8 +219,11 @@ module tray() {
             term_cuts(cx, div_y0, -1);
         }
         // cells must not hit the blocks
-        for (cx = cell_x) translate([cx, bay_y0, cell_z + 0.5]) rotate([-90, 0, 0])
-            cylinder(d = cradle_d, h = bay_len);
+        intersection() {   // concentric with the cells, never below the floor
+            for (cx = cell_x) translate([cx, bay_y0, cell_z]) rotate([-90, 0, 0])
+                cylinder(d = cradle_d, h = bay_len);
+            translate([0, 0, floor_t]) cube([W, L, tray_h]);
+        }
         // case screw holes, and room for the lid bosses above the posts
         at_posts() {
             translate([0, 0, -1]) cylinder(d = screw_d, h = tray_h + 2);
@@ -234,10 +244,10 @@ module tray() {
 }
 
 module usb_cut() {
-    z  = board_top + usb_z_above_board;
-    yc = board_yy + board_w/2 + usb_offset;
-    if (usb_wall == "right" || usb_wall == "left")
-        translate([usb_wall == "right" ? W - wall - 1 : -1, yc, z])
+    z  = floor_t + standoff_h + usb_z_on_board;
+    yc = board_yy + (board_flip ? board_w - usb_y_on_board : usb_y_on_board);
+    if (usb_enable)
+        translate([board_flip ? W - wall - 1 : -1, yc, z])
             rotate([0, 90, 0]) linear_extrude(wall + 2)
                 offset(r = 1.5) square([usb_h - 3, usb_w - 3], center = true);
 }
@@ -300,16 +310,18 @@ module usb_plug() {
         offset(r = 1.3) square([usb_w - 3 - 0.4, usb_h - 3 - 0.4], center = true);
 }
 
+// RAK board coordinates -> case coordinates
+module rak_placed() {
+    translate([board_x, board_yy, floor_t + standoff_h])
+        if (board_flip) translate([board_l, board_w, 0]) rotate([0, 0, 180]) children();
+        else children();
+}
+
 // ---------------- dummies for the assembly view ----------------
 module dummies() {
     color("RoyalBlue") for (cx = cell_x)
         translate([cx, bay_y0 + 1, cell_z]) rotate([-90, 0, 0]) cylinder(d = cell_d, h = 65);
-    color("ForestGreen") translate([board_x, board_yy, floor_t + standoff_h])
-        difference() {
-            cube([board_l, board_w, board_t]);
-            for (h = board_holes) translate([bh(h)[0], bh(h)[1], -1]) cylinder(d = 2.2, h = 5);
-        }
-    color("DimGray") translate([board_x + 6, board_yy + 4, board_top]) cube([24, 22, 4]);
+    if (show_rak) color("ForestGreen") rak_placed() rak_stack_envelope();
     // antenna: base inside the channel, whip out past the top
     color("Silver") translate([sma_x, ch_len, sma_z]) rotate([90, 0, 0]) {
         cylinder(d = ant_base_d, h = ant_base_len);
@@ -346,3 +358,5 @@ if (part == "plate")    plate();
 if (part == "bezel")    translate([0, 0, tape_t + panel_t + bezel_top]) mirror([0, 0, 1]) bezel();
 if (part == "gasket")   gasket();
 if (part == "usb_plug") usb_plug();
+if (part == "check_tray") intersection() { tray(); rak_placed() rak_stack_envelope(); }
+if (part == "check_lid")  intersection() { translate([0, 0, tray_h]) lid(); rak_placed() rak_stack_envelope(); }

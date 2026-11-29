@@ -6,7 +6,7 @@ RAK's modular WisBlock system: the **RAK19007** base board with a **RAK4631** co
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | RAK19007 WisBlock base board | ~60 × 30 mm |
+| 1 | RAK19007 WisBlock base board | 60 × 30 × 1.0 mm, M2.5 mounting |
 | 1 | RAK4631 core module | nRF52840 + SX1262 LoRa |
 | 1 | LoRa antenna + IPEX → SMA pigtail | Match your region's band, SMA vs RP-SMA |
 | 1 | BLE antenna | Usually included with the RAK4631 |
@@ -31,6 +31,13 @@ Flash links: see the [main README](../../README.md#firmware--software).
 - **Solar connector:** 5 V panel input. A 5 V / 200 mA (1 W) panel connects directly — no extra charge controller needed.
 - **Parallel cells:** only connect cells that are at the same voltage.
 - The RAK4631 radio tops out at 22 dBm with no external PA, so stock TX power settings are fine.
+
+## Mechanical
+
+Official STEP models, drawings and the key measurements are in **[mechanical.md](mechanical.md)**:
+- M2.5 mounting holes at (4,4), (4,26), (56,4), (58,28)
+- PCB 1.0 mm thick
+- USB-C on the short edge
 
 ## Enclosure
 
