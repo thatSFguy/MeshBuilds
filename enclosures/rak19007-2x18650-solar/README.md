@@ -32,7 +32,7 @@ Worn vertically, the antenna end is up.
 
 ![Tray](images/tray.png)
 
-- **Cells — left side.** Two 18650s sit in cradle ribs. The terminal slots copy the [18650 battery holder](../18650-battery-holder/): 68 mm between contacts, 1.2 × 11 mm slots.
+- **Cells — left side.** Two 18650s sit in cradle ribs. The terminal slots use the [18650 battery holder](../18650-battery-holder/)'s 1.2 × 11 mm profile, with 71.6 mm between contacts. The top-end holders sit just inside the end wall, which leaves room for button-top and protected cells.
 - **Panel leads.** The lead slot sits under the right-hand cell. A 3 mm groove through the floor carries the two wires from the slot to the gap beside the cells. Use thin silicone wire, ≤ 1.5 mm across.
 - **Antenna channel — right side, top.** Open-sided and 16 × 53 mm. The SMA bulkhead goes through its end wall.
 - **Rocker switch — right wall.** It sits between the SMA bulkhead and the divider, in a recess 4.5 mm deep with the rocker 0.4 mm below the surface. The switch body (15 mm behind the panel) ends clear of the cells.
@@ -110,7 +110,7 @@ Key parameters at the top of `source/enclosure.scad`:
 |---|---|---|
 | `panel_w`, `panel_l`, `panel_t`, `lead_slot` | 60, 110, 2.3, [6, 13] | Your solar panel |
 | `sw_cut_l`, `sw_cut_w`, `sw_body`, `sw_panel_t` | 14.8, 8.8, 15, 1.5 | Your rocker switch |
-| `bay_len` | 68 | Increase for long protected cells |
+| `bay_len` | 71.6 | Distance between the contact lips; longer cells need a longer case |
 | `board_flip` | false | USB-C on the left (false) or right (true) wall |
 | `sma_inside` | 10 | Room behind the bulkhead; the switch moves with it |
 
