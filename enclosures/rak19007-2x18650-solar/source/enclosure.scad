@@ -31,13 +31,13 @@ corner_r  = 3.0;
 cell_d       = 18.6;
 cradle_d     = 19.5;   // cradle arc diameter
 cell_rib     = 1.0;    // space between the two cradles
-bay_len      = 68.0;   // between the terminal lip faces (fits 65 mm cells + AAA terminals)
+bay_len      = 71.6;   // between the terminal lip faces (65 mm cells + AAA terminals, with room for button-top/protected cells)
 term_slot    = 1.2;    // slot thickness for the terminal plate
 term_w       = 11.0;   // slot width
 term_lip     = 1.0;    // lips in front of the plate
 term_window  = 6.0;    // opening in the lips for the cell contact
 term_contact = 4.45;   // contact centre above the slot bottom
-top_gap      = 4.8;    // solid zone at the top end (holds the corner screw posts)
+top_gap      = 1.2;    // solid backing behind the top terminal plates (plus the wall)
 rib_pos      = [0.15, 0.45, 0.88];  // cradle ribs, fraction of bay length (clear of the lead slot)
 
 /* [Antenna channel] */
@@ -326,6 +326,10 @@ module top() {
     }
 }
 
+// top flipped outer-face-down for printing. A rotation, not a mirror, so the L
+// still matches the tray once the printed part is turned over.
+module top_print() translate([0, L, top_t]) rotate([180, 0, 0]) top();
+
 // ---------------- bezel (assembled: z = 0 at the tray bottom, front face at -bz_t) ----------------
 module bezel() {
     pocket = panel_t + tape_t;
@@ -388,13 +392,13 @@ module assembly() {
 module print_layout() {
     translate([0, 0, bz_t]) bezel();
     translate([W + 10, 0, 0]) tray();
-    translate([2*(W + 10), 0, top_t]) mirror([0, 0, 1]) top();
+    translate([2*(W + 10), 0, 0]) top_print();
 }
 
 if (part == "assembly") assembly();
 if (part == "print")    print_layout();
 if (part == "tray")     tray();
-if (part == "top")      translate([0, 0, top_t]) mirror([0, 0, 1]) top();
+if (part == "top")      top_print();
 if (part == "bezel")    translate([0, 0, bz_t]) bezel();
 if (part == "check_parts")
     intersection() {
