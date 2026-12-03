@@ -106,10 +106,11 @@ tongue_clear = 0.25;
 /* [Screws] */
 // Top:   6x M2.5 x 10 button/pan head, self-tapping into the post tops
 //        (4 corners + inside corner of the L + left long wall).
-// Bezel: 6x M1.5 x 8 pan head, heads recessed into the bezel face, self-tapping
-//        into the 4 corner post bottoms + a small boss at mid-length on each
-//        long wall. Hole sizes are as tested on a printed case: small printed
-//        holes come out undersized, so the 1.7 mm pilot grips an M1.5 screw.
+// Bezel: 4x M1.5 x 8 pan head at the corners, heads recessed into the bezel
+//        face, self-tapping into the post bottoms. Hole sizes are as tested on
+//        a printed case: small printed holes come out undersized, so the 1.7 mm
+//        pilot grips an M1.5 screw. The long edges are too thin for screws;
+//        a few drops of super glue hold them down.
 // The posts sit close to the end walls (the bezel screws must clear the panel),
 // so self-tapping pilots are used instead of heat-set inserts.
 post_r       = 3.5;
@@ -121,8 +122,6 @@ bz_head_d    = 3.4;    // pan-head recess: M1.5 head is 3.0-3.2 mm
 bz_head_t    = 1.2;    // recess depth in the bezel face
 bz_pilot_d   = 1.7;    // self-tapping pilot in the tray (prints to ~1.4 mm)
 bz_pilot_len = 7.0;
-side_x       = 1.8;    // side screws: centre from the outer edge (frame is only 2.5 mm wide here)
-side_boss_r  = 1.7;    // boss on the inside of the long wall around the side pilot
 
 $fn = $preview ? 24 : 48;   // fewer facets while previewing (F5); full detail for render (F6) and STL export
 eps = 0.01;
@@ -178,11 +177,6 @@ posts = [
     [wall + 1.5,           L - wall - 0.5],
     [W - wall - 1.5,       L - wall - 0.5] ];
 
-// side bezel screws (from below only): mid-length on both long edges
-side_posts = [[side_x, L/2], [W - side_x, L/2]];
-side_boss_h = bz_pilot_len + 1.0;
-module at_side() for (p = side_posts) translate([p[0], p[1], 0]) children();
-
 // extra top-only screw posts [x, y, r]: inside corner of the L, and the left
 // long wall in the gap between the cells and the board (the cells fill the rest)
 xposts = [
@@ -197,7 +191,6 @@ echo(str("Bezel ", bz_t, " + tray ", tray_h, " + top ", top_t, " = ", bz_t + tra
 echo(str("Antenna channel ", ch_w, " x ", ch_len, " mm; radiating part sticks out ",
          ant_len - ch_len, " mm past the top"));
 echo(str("Extra top posts ", xposts));
-echo(str("Side bezel screws (M1.5 pan head) ", side_posts));
 echo(str("Switch recess ", sw_recess, " deep, centred y = ", sw_y,
          "; body reaches x = ", sw_boss_x - sw_body, " (cells end at ", cell_x[1] + cell_d/2, ")"));
 
@@ -250,7 +243,6 @@ module tray() {
                 union() {
                     at_posts() cylinder(r = post_r, h = tray_h);
                     for (p = xposts) translate([p[0], p[1], 0]) cylinder(r = p[2], h = tray_h);
-                    at_side() cylinder(r = side_boss_r, h = side_boss_h);
                 }
                 linear_extrude(tray_h) tray2d();
             }
@@ -285,7 +277,6 @@ module tray() {
             translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
         }
         at_xposts() translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
-        at_side() translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
         // board screw pilots
         for (h = board_holes) translate([board_x + bh(h)[0], board_yy + bh(h)[1], 1])
             cylinder(d = standoff_hole, h = floor_t + standoff_h);
@@ -360,9 +351,8 @@ module bezel() {
         // window in the front lip
         translate([(W - panel_w)/2 + bezel_overlap, (L - panel_l)/2 + bezel_overlap, -1])
             cube([panel_w - 2*bezel_overlap, panel_l - 2*bezel_overlap, bz_t + 2]);
-        // M1.5 pan-head screws, heads recessed: 4 corners + mid-length on the long edges
+        // M1.5 pan-head screws at the corners, heads recessed
         at_posts() bz_screw_hole();
-        at_side() bz_screw_hole();
     }
 }
 

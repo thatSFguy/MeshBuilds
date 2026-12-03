@@ -37,7 +37,7 @@ Worn vertically, the antenna end is up.
 - **Antenna channel — right side, top.** Open-sided and 16 × 53 mm. The SMA bulkhead goes through its end wall.
 - **Rocker switch — right wall.** It sits between the SMA bulkhead and the divider, in a recess 4.5 mm deep with the rocker 0.4 mm below the surface. The switch body (15 mm behind the panel) ends clear of the cells.
 - **Screw posts.** Four corner posts hold both the bezel screws (from below) and the top screws (from above). Two top-only posts sit at the inside corner of the L and on the left long wall. The left-wall post is at the divider, because the cells fill the wall above it and the board fills it below.
-- **Side bezel screws.** The corner screws alone let the bezel lift along its long edges, so a small M1.5 screw goes in at mid-length on each long edge, into a boss on the inside of the wall. The bezel frame there is only 2.5 mm wide, which is why all six bezel screws are M1.5 pan heads in 1.2 mm recesses.
+- **Bezel long edges.** The bezel frame is only 2.5 mm wide along the long edges, too thin for screws. A few drops of super glue there stop it lifting away from the tray.
 - **Board — bottom end.** The RAK19007 lies across the case on 4 mm standoffs, held with M2.5 screws. USB-C exits the **left** wall.
 
 ## Print
@@ -56,7 +56,7 @@ PETG, 0.2 mm layers, 4 walls, 25 % infill.
 
 | Qty | Part | Notes |
 |---|---|---|
-| 6 | M1.5 × 8 pan-head screw | Bezel → tray: 4 corners + mid-length on each long edge. Heads sit in recesses in the bezel face; self-tapping into the post bottoms and wall bosses. The 1.7 mm pilots print undersized, which is what makes them grip |
+| 4 | M1.5 × 8 pan-head screw | Bezel → tray at the corners. Heads sit in recesses in the bezel face; self-tapping into the post bottoms. The 1.7 mm pilots print undersized, which is what makes them grip |
 | 6 | M2.5 × 10 button/pan-head screw | Top → tray, self-tapping into the post tops |
 | 4 | M2.5 × 6 screw | RAK19007 → standoffs, self-tapping |
 | 1 | Mini rocker switch | 15 × 10.5 mm bezel, 15 × 8 mm cutout (e.g. the 2-pin "mini rocker" sold in 12-packs) |
@@ -65,11 +65,12 @@ PETG, 0.2 mm layers, 4 walls, 25 % infill.
 | 1 | JST PH 2.0 2-pin lead | Battery → RAK19007 BAT, through the switch |
 | 1 | JST ZH 1.5 2-pin lead | Solar → RAK19007 SOLAR |
 | — | Thin double-sided tape or sealant | Panel to floor, sealing round the lead slot |
+| — | Super glue (CA) | A few drops along the bezel's long edges |
 
 ## Assembly
 
 1. **Panel into the bezel.** Run tape or a bead of sealant on the panel's back around the lead pads.
-2. **Tray onto the bezel.** Line up the lead slot with the panel's pads and fit the 6× M1.5 pan-head screws from the front: 4 corners and 1 at mid-length on each long edge.
+2. **Tray onto the bezel.** Line up the lead slot with the panel's pads and fit the 4× M1.5 pan-head screws at the corners from the front. Put a few drops of super glue between the bezel and tray along each long edge.
 3. **Terminals.** Slide them into the slots from the top. Put the **flat (+)** terminals at one end and the **spring (−)** terminals at the other.
 4. **Wire the cells in parallel (1S2P).** Join + to + and − to −.
    - Run + through the switch to the JST PH lead.
