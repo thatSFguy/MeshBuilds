@@ -6,7 +6,7 @@ A compact, three-part case for a **RAK19007 base board + RAK4631 core** with **t
 
 | | |
 |---|---|
-| Outer size | **70.0 × 120.8 × 26.6 mm** |
+| Outer size | **65.6 × 120.8 × 26.6 mm** |
 | Printed parts | 3: bezel, tray, top (PETG) |
 | Electronics | RAK19007 + RAK4631 — see [electronics/rak19007-rak4631](../../electronics/rak19007-rak4631/) and its [mechanical reference](../../electronics/rak19007-rak4631/mechanical.md) |
 | Power | 2× 18650 in parallel on AAA battery terminals; 60 × 110 × 2.3 mm 5 V / 200 mA solar panel |
@@ -37,7 +37,6 @@ Worn vertically, the antenna end is up.
 - **Antenna channel — right side, top.** Open-sided and 16 × 53 mm. The SMA bulkhead goes through its end wall.
 - **Rocker switch — right wall.** It sits between the SMA bulkhead and the divider, in a recess 4.5 mm deep with the rocker 0.4 mm below the surface. The switch body (15 mm behind the panel) ends clear of the cells.
 - **Screw posts.** Four corner posts hold both the bezel screws (from below) and the top screws (from above). Two top-only posts sit at the inside corner of the L and on the left long wall. The left-wall post is at the divider, because the cells fill the wall above it and the board fills it below.
-- **Side bezel posts.** Two short posts at mid-length, one in each long wall, take the extra bezel screws so the bezel can't bow away from the panel along its long edges. The bezel frame is 4.7 mm wide on the long edges to make room for them.
 - **Board — bottom end.** The RAK19007 lies across the case on 4 mm standoffs, held with M2.5 screws. USB-C exits the **left** wall.
 
 ## Print
@@ -56,7 +55,7 @@ PETG, 0.2 mm layers, 4 walls, 25 % infill.
 
 | Qty | Part | Notes |
 |---|---|---|
-| 6 | M2 × 8 flat-head (countersunk) screw | Bezel → tray, self-tapping into the post bottoms: 4 corners + 1 mid-length on each long edge |
+| 4 | M2 × 8 flat-head (countersunk) screw | Bezel → tray, self-tapping into the post bottoms |
 | 6 | M2.5 × 10 button/pan-head screw | Top → tray, self-tapping into the post tops |
 | 4 | M2.5 × 6 screw | RAK19007 → standoffs, self-tapping |
 | 1 | Mini rocker switch | 15 × 10.5 mm bezel, 15 × 8 mm cutout (e.g. the 2-pin "mini rocker" sold in 12-packs) |
@@ -69,7 +68,7 @@ PETG, 0.2 mm layers, 4 walls, 25 % infill.
 ## Assembly
 
 1. **Panel into the bezel.** Run tape or a bead of sealant on the panel's back around the lead pads.
-2. **Tray onto the bezel.** Line up the lead slot with the panel's pads and fit the 6× M2 countersunk screws from the front.
+2. **Tray onto the bezel.** Line up the lead slot with the panel's pads and fit the 4× M2 countersunk screws from the front.
 3. **Terminals.** Slide them into the slots from the top. Put the **flat (+)** terminals at one end and the **spring (−)** terminals at the other.
 4. **Wire the cells in parallel (1S2P).** Join + to + and − to −.
    - Run + through the switch to the JST PH lead.
@@ -111,7 +110,6 @@ Key parameters at the top of `source/enclosure.scad`:
 |---|---|---|
 | `panel_w`, `panel_l`, `panel_t`, `lead_slot` | 60, 110, 2.3, [6, 13] | Your solar panel |
 | `sw_cut_l`, `sw_cut_w`, `sw_body`, `sw_panel_t` | 14.8, 8.8, 15, 1.5 | Your rocker switch |
-| `bz_side` | 4.7 | Bezel frame width on the long edges; holds the side screws |
 | `bay_len` | 71.6 | Distance between the contact lips; longer cells need a longer case |
 | `board_flip` | false | USB-C on the left (false) or right (true) wall |
 | `sma_inside` | 10 | Room behind the bulkhead; the switch moves with it |

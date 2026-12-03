@@ -94,7 +94,6 @@ tape_t       = 0.3;    // thin double-sided tape / sealant between panel and flo
 panel_clear  = 0.3;    // each side, in the bezel pocket
 bezel_lip    = 0.8;    // front lip thickness
 bezel_overlap= 1.0;    // lip overlap onto the panel edge
-bz_side      = 4.7;    // bezel frame width along the long edges (room for the side screws)
 lead_slot    = [6, 13];// opening through the floor at the panel centre [x, y]
 lead_groove  = 3.0;    // wire groove through the floor, from the slot to beside the cells
 
@@ -107,8 +106,7 @@ tongue_clear = 0.25;
 /* [Screws] */
 // Top:   6x M2.5 x 10 button/pan head, self-tapping into the post tops
 //        (4 corners + inside corner of the L + left long wall).
-// Bezel: 6x M2 x 8 flat head (countersunk), self-tapping into the post bottoms:
-//        4 corners + 1 at mid-length on each long edge.
+// Bezel: 4x M2 x 8 flat head (countersunk), self-tapping into the post bottoms.
 // The posts sit close to the end walls (the bezel screws must clear the panel),
 // so self-tapping pilots are used instead of heat-set inserts.
 post_r       = 3.5;
@@ -119,7 +117,6 @@ bz_screw_d   = 2.2;
 bz_head_d    = 4.0;
 bz_pilot_d   = 1.7;
 bz_pilot_len = 7.0;
-side_post_r  = 2.6;    // short posts at mid-length on the long walls, for the side bezel screws
 
 $fn = $preview ? 24 : 48;   // fewer facets while previewing (F5); full detail for render (F6) and STL export
 eps = 0.01;
@@ -128,12 +125,11 @@ eps = 0.01;
 ch_w   = ant_base_d + 2*ch_clear;
 ch_len = ant_base_len + ch_extra;
 
-side_x   = bz_side/2;                     // side bezel screws: centred in the bezel frame
-cell_x0  = max(wall + 0.4, side_x + side_post_r + 0.3);   // cells clear the left side post
+cell_x0  = wall + 0.4;
 cell_x   = [cell_x0 + cradle_d/2, cell_x0 + 1.5*cradle_d + cell_rib];
 bay_right= cell_x0 + 2*cradle_d + cell_rib;
 
-W = max(panel_w + 2*(panel_clear + bz_side), board_l + board_clear + 2*wall, bay_right + 0.4 + wall + ch_w);
+W = max(panel_w + 2*(panel_clear + 2.2), board_l + board_clear + 2*wall, bay_right + 0.4 + wall + ch_w);
 ch_x0  = W - ch_w;            // channel (open)
 chw_x0 = ch_x0 - wall;        // channel inner wall
 
@@ -176,11 +172,6 @@ posts = [
     [wall + 1.5,           L - wall - 0.5],
     [W - wall - 1.5,       L - wall - 0.5] ];
 
-// side posts: bezel screws only (from below), at mid-length on both long walls
-side_posts = [[side_x, L/2], [W - side_x, L/2]];
-side_post_h = bz_pilot_len + 1.5;
-module at_bz_screws() { at_posts() children(); for (p = side_posts) translate([p[0], p[1], 0]) children(); }
-
 // extra top-only screw posts [x, y, r]: inside corner of the L, and the left
 // long wall in the gap between the cells and the board (the cells fill the rest)
 xposts = [
@@ -195,7 +186,6 @@ echo(str("Bezel ", bz_t, " + tray ", tray_h, " + top ", top_t, " = ", bz_t + tra
 echo(str("Antenna channel ", ch_w, " x ", ch_len, " mm; radiating part sticks out ",
          ant_len - ch_len, " mm past the top"));
 echo(str("Extra top posts ", xposts));
-echo(str("Side bezel screws ", side_posts, "; bezel frame ", (W - panel_w)/2 - panel_clear, " mm wide on the long edges"));
 echo(str("Switch recess ", sw_recess, " deep, centred y = ", sw_y,
          "; body reaches x = ", sw_boss_x - sw_body, " (cells end at ", cell_x[1] + cell_d/2, ")"));
 
@@ -248,7 +238,6 @@ module tray() {
                 union() {
                     at_posts() cylinder(r = post_r, h = tray_h);
                     for (p = xposts) translate([p[0], p[1], 0]) cylinder(r = p[2], h = tray_h);
-                    for (p = side_posts) translate([p[0], p[1], 0]) cylinder(r = side_post_r, h = side_post_h);
                 }
                 linear_extrude(tray_h) tray2d();
             }
@@ -278,8 +267,10 @@ module tray() {
             translate([0, 0, floor_t]) cube([W, L, tray_h]);
         }
         // pilots: top screws from above, bezel screws from below
-        at_posts() translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
-        at_bz_screws() translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
+        at_posts() {
+            translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
+            translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
+        }
         at_xposts() translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
         // board screw pilots
         for (h = board_holes) translate([board_x + bh(h)[0], board_yy + bh(h)[1], 1])
@@ -351,7 +342,7 @@ module bezel() {
         translate([(W - panel_w)/2 + bezel_overlap, (L - panel_l)/2 + bezel_overlap, -1])
             cube([panel_w - 2*bezel_overlap, panel_l - 2*bezel_overlap, bz_t + 2]);
         // countersunk M2 screws
-        at_bz_screws() {
+        at_posts() {
             translate([0, 0, -1]) cylinder(d = bz_screw_d, h = bz_t + 2);
             translate([0, 0, -eps]) cylinder(d1 = bz_head_d, d2 = bz_screw_d, h = (bz_head_d - bz_screw_d)/2);
         }
