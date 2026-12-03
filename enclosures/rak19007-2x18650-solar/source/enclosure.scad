@@ -106,25 +106,23 @@ tongue_clear = 0.25;
 /* [Screws] */
 // Top:   6x M2.5 x 10 button/pan head, self-tapping into the post tops
 //        (4 corners + inside corner of the L + left long wall).
-// Bezel: 4x M2 x 8 flat head (countersunk), self-tapping into the post bottoms,
-//        + 2x M1.5 x 8 pan head at mid-length on the long edges, heads recessed
-//        into the bezel face, self-tapping into small bosses on the long walls.
+// Bezel: 6x M1.5 x 8 pan head, heads recessed into the bezel face, self-tapping
+//        into the 4 corner post bottoms + a small boss at mid-length on each
+//        long wall. Hole sizes are as tested on a printed case: small printed
+//        holes come out undersized, so the 1.7 mm pilot grips an M1.5 screw.
 // The posts sit close to the end walls (the bezel screws must clear the panel),
 // so self-tapping pilots are used instead of heat-set inserts.
 post_r       = 3.5;
 top_screw_d  = 2.9;
 insert_d     = 2.2;    // M2.5 self-tapping pilot (3.6 for M2.5 heat-set inserts)
 insert_depth = 9.0;
-bz_screw_d   = 2.2;
-bz_head_d    = 4.0;
-bz_pilot_d   = 1.7;
+bz_screw_d   = 2.2;    // clearance through the bezel (prints undersized)
+bz_head_d    = 3.4;    // pan-head recess: M1.5 head is 3.0-3.2 mm
+bz_head_t    = 1.2;    // recess depth in the bezel face
+bz_pilot_d   = 1.7;    // self-tapping pilot in the tray (prints to ~1.4 mm)
 bz_pilot_len = 7.0;
 side_x       = 1.8;    // side screws: centre from the outer edge (frame is only 2.5 mm wide here)
-side_screw_d = 1.7;    // M1.5 clearance
-side_head_d  = 3.4;    // M1.5 pan head (3.0-3.2) + clearance
-side_head_t  = 1.2;    // head recess depth in the bezel face
-side_pilot_d = 1.2;    // M1.5 self-tapping pilot
-side_boss_r  = 1.6;    // boss on the inside of the long wall around the pilot
+side_boss_r  = 1.7;    // boss on the inside of the long wall around the side pilot
 
 $fn = $preview ? 24 : 48;   // fewer facets while previewing (F5); full detail for render (F6) and STL export
 eps = 0.01;
@@ -287,7 +285,7 @@ module tray() {
             translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
         }
         at_xposts() translate([0, 0, tray_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + 1);
-        at_side() translate([0, 0, -1]) cylinder(d = side_pilot_d, h = bz_pilot_len + 1);
+        at_side() translate([0, 0, -1]) cylinder(d = bz_pilot_d, h = bz_pilot_len + 1);
         // board screw pilots
         for (h = board_holes) translate([board_x + bh(h)[0], board_yy + bh(h)[1], 1])
             cylinder(d = standoff_hole, h = floor_t + standoff_h);
@@ -346,6 +344,11 @@ module top() {
 // still matches the tray once the printed part is turned over.
 module top_print() translate([0, L, top_t]) rotate([180, 0, 0]) top();
 
+module bz_screw_hole() {
+    translate([0, 0, -1]) cylinder(d = bz_screw_d, h = bz_t + 2);
+    translate([0, 0, -1]) cylinder(d = bz_head_d, h = bz_head_t + 1);
+}
+
 // ---------------- bezel (assembled: z = 0 at the tray bottom, front face at -bz_t) ----------------
 module bezel() {
     pocket = panel_t + tape_t;
@@ -357,16 +360,9 @@ module bezel() {
         // window in the front lip
         translate([(W - panel_w)/2 + bezel_overlap, (L - panel_l)/2 + bezel_overlap, -1])
             cube([panel_w - 2*bezel_overlap, panel_l - 2*bezel_overlap, bz_t + 2]);
-        // countersunk M2 screws
-        at_posts() {
-            translate([0, 0, -1]) cylinder(d = bz_screw_d, h = bz_t + 2);
-            translate([0, 0, -eps]) cylinder(d1 = bz_head_d, d2 = bz_screw_d, h = (bz_head_d - bz_screw_d)/2);
-        }
-        // M1.5 pan-head screws on the long edges, heads recessed
-        at_side() {
-            translate([0, 0, -1]) cylinder(d = side_screw_d, h = bz_t + 2);
-            translate([0, 0, -1]) cylinder(d = side_head_d, h = side_head_t + 1);
-        }
+        // M1.5 pan-head screws, heads recessed: 4 corners + mid-length on the long edges
+        at_posts() bz_screw_hole();
+        at_side() bz_screw_hole();
     }
 }
 
